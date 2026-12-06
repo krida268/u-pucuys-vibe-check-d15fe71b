@@ -1,6 +1,9 @@
-import { mkdirSync as mkDirVibeR2, writeFileSync as wrFileVibeR2 } from "node:fs";
-const outDirVibeR2 = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const lineVibeR2 =
-  "Our codebase has 412 files and one load-bearing comment from 2019 — 'do not remove, breaks checkout somehow' — and yes, we tested it once.";
-mkDirVibeR2(outDirVibeR2, { recursive: true });
-wrFileVibeR2(`${outDirVibeR2}/entry.txt`, lineVibeR2, "utf8");
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const vibeLine =
+  "We added one retry in 2019; it now retries the retry, pages me at 3 a.m., and has its own on-call rotation.";
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), vibeLine);
